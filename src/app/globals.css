@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #17212b;
+  --color-ink-soft: #5b6672;
+  --color-paper: #f1f2ee;
+  --color-card: #ffffff;
+  --color-line: #d9ddd7;
+  --color-brass: #a57a2c;
+  --color-brass-light: #e8d6ae;
+  --color-sky: #dceaf4;
+  --color-dusk: #2e3b55;
+
+  --color-good: #2f7a50;
+  --color-good-soft: #dfeee4;
+  --color-ok: #b8651b;
+  --color-ok-soft: #f8e6d3;
+  --color-poor: #b0372a;
+  --color-poor-soft: #f6dfda;
+
+  --font-sans: var(--font-archivo);
+  --font-note: var(--font-newsreader);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sign lettering: heavy and condensed, like an open-house sign. */
+.sign-type {
+  font-weight: 800;
+  font-stretch: 72%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+/* The agent's handwritten-style note under a recommendation. */
+.note {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+}
+
+/* Darkness after sunset on the daylight bars. */
+.after-dark {
+  background: repeating-linear-gradient(
+    135deg,
+    rgb(46 59 85 / 0.55) 0 3px,
+    rgb(46 59 85 / 0.3) 3px 6px
+  );
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+@keyframes pulse-soft {
+  50% { opacity: 0.55; }
+}
+.loading-block {
+  background: #e4e6e1;
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-block { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
