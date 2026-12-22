@@ -1,8 +1,8 @@
 -- Showing Day Planner schema.
 -- Run this once in the Supabase dashboard: SQL Editor -> New query -> paste -> Run.
 
--- 1. Weather cache: one row per city, overwritten at most once per hour.
-create table if not exists public.weather_cache (
+-- 1. Weather cache: one row per city, overwweather_cacheritten at most once per hour.
+create table if not exists public. (
   city        text primary key
               check (city in ('brampton', 'mississauga', 'toronto', 'vaughan', 'oakville', 'milton')),
   data        jsonb not null,               -- the Open-Meteo response we use
